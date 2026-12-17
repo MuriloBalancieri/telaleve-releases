@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.29.8
+
+Login da Twitch funcionando no app e nova chave de assinatura das atualizações.
+
+- **Login da Twitch:** a janela "Entrar na Twitch" agora usa User-Agent de Chrome comum da mesma versão do Chromium; a Twitch recusava o User-Agent padrão do Electron com "seu navegador não é compatível". Os pop-ups de login social (Google, Amazon e Apple) e de recuperação de conta voltam a abrir, restritos a HTTPS nos domínios de autenticação, e fecham junto com a janela/app. A sessão continua salva no perfil e o player recarrega ao fechar a janela.
+- **Nova chave de atualização:** a chave privada Ed25519 anterior foi perdida na formatação; a 0.29.8 usa uma chave nova. Quem está na 0.29.7 ou anterior precisa instalar este Setup manualmente uma vez; a partir da 0.29.8 as atualizações automáticas voltam a funcionar. A chave fica protegida por DPAPI em `work/signing/telaleve-update.dpapi` e tem backup no repositório privado `telaleve-update-key-backup`.
+- 221 testes automatizados passaram (6 novos para o login da Twitch). Sem novo instalador Mac.
+
 ## 0.29.7
 
 Painel admin legível, barra lateral proporcional e aceite do LoL corrigido.
