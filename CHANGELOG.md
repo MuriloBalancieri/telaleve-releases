@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 0.29.9
+
+Login da Twitch agora passa pela verificação de integridade (Kasada) no app.
+
+- **Causa do "não há suporte para seu navegador":** além do User-Agent, a Twitch/Kasada detectava o Electron pelo `window.chrome` vazio, pela ausência da marca "Google Chrome" em `navigator.userAgentData`/`Sec-CH-UA` e por notificações negadas; o `/protected_login` retornava erro de integridade (5021/5022/5025/5026) antes mesmo de validar a senha.
+- **Correção:** a janela de login e os pop-ups de autenticação carregam um preload que completa essas superfícies do Chrome (sem expor Node nem IPC), o app ativa `UserAgentClientHint` e acrescenta a marca "Google Chrome" aos cabeçalhos `Sec-CH-UA`/`Sec-CH-UA-Full-Version-List`; a janela mantém `backgroundThrottling` desligado.
+- **Verificado no Electron 44.9.0 contra a Twitch real:** o `/protected_login` deixou de retornar erro de integridade e voltou a validar a senha (erro normal de senha incorreta em vez de "navegador não compatível").
+- 223 testes automatizados passaram (8 de login da Twitch). Sem novo instalador Mac.
+
 ## 0.29.8
 
 Login da Twitch funcionando no app e nova chave de assinatura das atualizações.
